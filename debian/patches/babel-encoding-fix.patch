@@ -1,0 +1,17 @@
+Description: Fix tests with more recent babel versions
+ Newer babel version introduced the multi-octet :KSC_5601 encoding.
+Author: pvaneynd@debian.org
+Forwarded: https://github.com/cffi/cffi/issues/416
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- cffi.orig/tests/strings.lisp
++++ cffi/tests/strings.lisp
+@@ -133,7 +133,7 @@
+       ;;; FIXME: UTF-{32,16} and friends fail due to lack of BOM. See
+       ;;; STRING.ENCODING.UTF-16.BASIC for more details.
+       (dolist (encoding (remove-if (lambda (x)
+-                                     (member x '(:utf-32 :utf-16 :ucs-2)))
++                                     (member x '(:utf-32 :utf-16 :ucs-2 :KSC_5601)))
+                                    (babel:list-character-encodings)))
+         ;; (format t "Testing ~S~%" encoding)
+         (with-foreign-string (ptr *basic-latin-alphabet* :encoding encoding)

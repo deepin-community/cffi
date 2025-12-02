@@ -1,5 +1,5 @@
 Test-Command: sbcl --script debian/tests/runtests.lisp
-Depends: @, sbcl, cl-bordeaux-threads, cl-rt
+Depends: @, sbcl, cl-bordeaux-threads, cl-rt, libzstd-dev
 Restrictions: allow-stderr
 
 Test-Command: ecl -norc -shell debian/tests/runtests.lisp
