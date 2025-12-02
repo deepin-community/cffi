@@ -1,2 +1,4 @@
 cffi-tests.patch
 libffi8.patch
+babel-encoding-fix.patch
+unix64.patch
